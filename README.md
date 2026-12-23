@@ -1,28 +1,30 @@
-# BCD for Cursor
+# BCD for Cursor — Remote PC, Mac, Desktop & Terminal MCP
 
-BCD connects Cursor to computers you own. Install the BCD app on a Mac, Windows or Linux computer, sign in once, and Cursor's agent can work on that computer: read and edit files, run terminal commands, search folders, take screenshots and use a browser. It works on a computer other than the one Cursor runs on, for example a home Mac while you work on a laptop.
+[![Website](https://img.shields.io/badge/Website-usebcd.com-2563eb?style=flat-square)](https://usebcd.com)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-1--Click_Install_MCP-000000?style=flat-square)](https://cursor.com/install-mcp?name=BCD&config=eyJ1cmwiOiJodHRwczovL2JjZC5zbmFjay13cmFwLmNvbS9tY3AifQ%3D%3D)
+
+[BCD](https://usebcd.com) connects Cursor's agent to **other computers you own** — a home Mac mini, an office [Windows 10/11 PC](https://usebcd.com/windows), or a Linux workstation — without opening inbound ports, configuring SSH keys, or keeping ngrok tunnels alive. Read and edit local files with 1-click Undo, run bash/zsh or PowerShell commands, inspect [Excel](https://usebcd.com/apps/excel), [Word](https://usebcd.com/apps/word), and [PDF](https://usebcd.com/apps/pdf) files, run [Xcode iOS builds](https://usebcd.com/ios), and automate your logged-in browser.
 
 ## What it adds
 
-One remote MCP server, `bcd`, at `https://bcd.snack-wrap.com/mcp`. It uses OAuth: Cursor asks you to sign in to your BCD account the first time. Nothing runs locally from this plugin.
+One OAuth 2.1 Remote MCP server (`bcd`) at `https://bcd.snack-wrap.com/mcp`. Cursor prompts you to sign in to your BCD account on first connection — no static API tokens in dotfiles and nothing running locally inside this plugin.
 
 ## Setup
 
-1. Create a BCD account at https://bcd.snack-wrap.com and install BCD on each computer you want to use (the dashboard shows a one-line install command for macOS, Windows and Linux).
-2. Install this plugin in Cursor.
-3. When Cursor shows that BCD needs a sign-in (Settings › MCP), sign in with your BCD account and allow access.
-4. Ask the agent to list your computers, then give it a task on one of them.
+1. Create a free BCD account at [usebcd.com](https://usebcd.com) and run the one-line installer on each Mac, Windows PC, or Linux machine you want to control.
+2. Click [**Add to Cursor**](https://cursor.com/install-mcp?name=BCD&config=eyJ1cmwiOiJodHRwczovL2JjZC5zbmFjay13cmFwLmNvbS9tY3AifQ%3D%3D) or install this plugin in Cursor (guide: [usebcd.com/help/connect-coding-apps](https://usebcd.com/help/connect-coding-apps)).
+3. Complete the one-time OAuth 2.1 sign-in in Cursor (`Settings › MCP`) and approve access (including optional `bcd:read` Read-only scope).
+4. Ask Cursor's agent to call `list_devices`, then run tasks across any of your paired computers.
 
-Each computer has its own permissions (read, write, run commands, screen and browser), set in the BCD dashboard. A computer only does what its permissions allow.
+Every computer starts **read-only** inside folders you choose; write, terminal, UI, and clipboard permissions are controlled per computer on your BCD dashboard ([Security & Ed25519 Verification](https://usebcd.com/security)).
 
-## Pricing
+## Comparisons, Pricing & Support
 
-One computer is free. Plans with more computers are listed at https://bcd.snack-wrap.com/pricing.
-
-## Support
-
-https://bcd.snack-wrap.com/support
+- **Comparisons:** [BCD vs Desktop Commander](https://usebcd.com/compare/desktop-commander) · [BCD vs Local MCP over ngrok](https://usebcd.com/compare/local-mcp-ngrok) · [BCD vs Shellway](https://usebcd.com/compare/shellway)
+- **Pricing:** 1 computer is free indefinitely (7,500 tool calls/month; 14-day Personal trial for up to 3 computers). Unlimited tool-call plans start at $3.99/month: [usebcd.com/pricing](https://usebcd.com/pricing)
+- **CLI Helper & Full Tool Reference:** [github.com/mikey92/bcd-mcp](https://github.com/mikey92/bcd-mcp) · [usebcd.com/llms-full.txt](https://usebcd.com/llms-full.txt)
+- **Support & Privacy:** [usebcd.com/support](https://usebcd.com/support) · [usebcd.com/privacy](https://usebcd.com/privacy)
 
 ## License
 
-MIT
+MIT (`LICENSE`).
